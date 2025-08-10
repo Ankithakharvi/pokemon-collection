@@ -1,0 +1,27 @@
+import React, { createContext, useState, useContext } from 'react';
+
+const NotificationContext = createContext();
+
+export function NotificationProvider({ children }) {
+  const [notification, setNotification] = useState(null);
+
+  const showNotification = (message) => {
+    setNotification(message);
+    setTimeout(() => setNotification(null), 3000);
+  };
+
+  return (
+    <NotificationContext.Provider value={showNotification}>
+      {children}
+      {notification && (
+        <div className="notification">
+          {notification}
+        </div>
+      )}
+    </NotificationContext.Provider>
+  );
+}
+
+export function useNotification() {
+  return useContext(NotificationContext);
+}
